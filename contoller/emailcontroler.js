@@ -8,8 +8,8 @@ const sendEmail = asyncHandler(async (data) => {
     secure: true, // true for port 465, false for 587
     service: 'gmail',
     auth: {
-      user: process.env.EMAIL_USERNAME,
-      pass: process.env.EMAIL_PASSWORD
+      user: "worksbotapplications01@gmail.com",
+      pass: "wgje hirh koqx bpjy"
     }
   });
   const mailOptions = {
