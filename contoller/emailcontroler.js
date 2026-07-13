@@ -3,9 +3,6 @@ const asyncHandler = require('express-async-handler');
 
 const sendEmail = asyncHandler(async (data) => {
   const transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true, // true for port 465, false for 587
     service: 'gmail',
     auth: {
       user: 'worksbotapplications01@gmail.com',
@@ -13,7 +10,7 @@ const sendEmail = asyncHandler(async (data) => {
     }
   });
   const mailOptions = {
-    from: "worksbotapplications01@gmail.com",
+    from: 'worksbotapplications01@gmail.com',
     to: data.to,
     subject: data.subject,
     text: data.message,
@@ -26,7 +23,6 @@ const sendEmail = asyncHandler(async (data) => {
   console.log('Rejected:', info.rejected);
   console.log('Response:', info.response);
   console.log('Message ID:', info.messageId);
-
   console.log('Email sent');
 });
 
