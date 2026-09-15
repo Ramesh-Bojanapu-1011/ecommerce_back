@@ -85,12 +85,18 @@ ecommerce_back/
 
    ```env
    PORT=4000
-   MONGODB_URL=mongodb://localhost:27017/ecommerce
-   JWT_SECRET=your_jwt_secret_key
-   JWT_EXPIRE=7d
-   MAIL_ID=your_email@gmail.com
-   MP=your_email_password
+   MONGO_URI=mongodb://localhost:27017/ecommerce
+   jwt_sckrit=your_jwt_secret_key
+   FRONTEND_URL=http://localhost:3000
    ```
+
+   Generate a secure JWT secret with Node.js:
+
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+   ```
+
+   Copy the generated value after `jwt_sckrit=` in `.env`. Keep this value private and do not commit `.env` to the repository.
 
 4. **Start the application**
 
@@ -102,27 +108,27 @@ The server will start on `http://localhost:4000` (or the port specified in your 
 
 ## 📚 API Endpoints
 
-### Authentication Routes (`/api/user/`)
+### Authentication Routes (`/api/user`)
 
 - `POST /register` - User registration
 - `POST /login` - User login
-- `POST /logout` - User logout
+- `GET /logout` - User logout
 - `POST /forgot-password` - Password reset request
-- `POST /reset-password` - Reset password with token
+- `POST /reset-password-token/:token` - Reset password with token
 
-### User Management (`/api/user/`)
+### User Management (`/api/user`)
 
-- `GET /all_users` - Get all users (Admin only)
+- `GET /all_users` - Get all users
 - `GET /get-user-details/:id` - Get single user details
 - `PUT /update-user/:id` - Update user profile
 - `DELETE /delete/:id` - Delete user account
-- `POST /update-password` - Update user password
-- `POST /user-type/:id` - Get user type/role (Admin only)
-- `POST /block-user/:id` - Block user account (Admin only)
-- `POST /unblock-user/:id` - Unblock user account (Admin only)
+- `POST /update-password` - Update user password (authenticated)
+- `POST /user-type/:id` - Get user type/role (authenticated admin)
+- `POST /block-user/:id` - Block user account (authenticated admin)
+- `POST /unblock-user/:id` - Unblock user account (authenticated admin)
 - `GET /refresh` - Refresh authentication token
 
-### Product Routes (`/api/product/`)
+### Product Routes (`/api/product`)
 
 - `GET /all` - Get all products
 - `GET /getproduct/:id` - Get product by ID
@@ -134,7 +140,7 @@ The server will start on `http://localhost:4000` (or the port specified in your 
 - `POST /add_product_to_wishlist` - Add product to wishlist
 - `POST /remove_product_to_wishlist` - Remove product from wishlist
 
-### Blog Routes (`/api/blog/`)
+### Blog Routes (`/api/blog`)
 
 - `GET /all` - Get all blog posts
 - `GET /getBlogById/:id` - Get blog post by ID
@@ -188,12 +194,13 @@ Authorization: Bearer <your_jwt_token>
 
 ### Available Scripts
 
-- `npm start` - Start the application with Prettier formatting and Nodemon
-- `npm test` - Run tests (currently not implemented)
+- `npm start` - Start the application with Nodemon
+- `npm run format` - Format and check project files with Prettier
+- `npm test` - Not implemented yet
 
 ### Code Formatting
 
-The project uses Prettier for code formatting. It automatically formats code on start.
+The project uses Prettier for code formatting. Run `npm run format` before committing changes.
 
 ## 🤝 Contributing
 
