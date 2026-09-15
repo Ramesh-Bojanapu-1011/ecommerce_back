@@ -1,5 +1,4 @@
 const db_connect = require('./config/dbconnect');
-const express = require('express');
 const authRouter = require('./routes/authroute');
 const productRouter = require('./routes/projuctroute');
 const blogRouter = require('./routes/blogroute');
@@ -48,9 +47,9 @@ app.get('/', (_req, res) => {
     status: 'success',
 
     body: {
-      user: '/api/user',
+      user: '/api/user/all_users',
       product: '/api/product/all',
-      blog: '/api/blog'
+      blog: '/api/blog/all'
     }
   });
 });
