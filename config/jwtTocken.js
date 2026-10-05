@@ -14,7 +14,7 @@ const jwt = require('jsonwebtoken');
  * to create jwt secret key run this command in terminal node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
  */
 
-const jwtSecret = require('crypto').randomBytes(64).toString('hex');
+const jwtSecret = process.env.jwt_sckrit;
 
 const generate_Token = (id) => {
   return jwt.sign({ id }, jwtSecret, { expiresIn: '1d' });
