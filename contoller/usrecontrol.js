@@ -11,7 +11,7 @@ const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
     user: 'worksbotapplications01@gmail.com',
-    pass: 'vivl koti rlpb qmlb'
+    pass: 'wxgy xaxi jbqt iptr'
   }
 });
 
