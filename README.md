@@ -1,228 +1,268 @@
 # E-Commerce Backend API
 
-A comprehensive Node.js backend API for an e-commerce application built with Express.js, MongoDB, and JWT authentication.
+A REST API for an e-commerce application built with Node.js, Express, MongoDB, Mongoose, and JWT authentication.
 
-## 🚀 Features
+## Features
 
-- **User Authentication & Authorization** - Registration, login, logout with JWT tokens
-- **User Management** - Profile management, password reset, role-based access control
-- **Product Management** - CRUD operations for products with admin privileges
-- **Shopping Cart** - Add/remove products, manage cart items
-- **Blog System** - Create, read, update, and delete blog posts
-- **Security** - Password hashing with bcrypt, JWT token authentication
-- **Email Services** - Password reset and notification emails
-- **MongoDB Integration** - Mongoose ODM for database operations
-- **Input Validation** - Request validation and error handling
-- **CORS Support** - Cross-Origin Resource Sharing enabled
+- User registration, login, logout, refresh tokens, and password reset
+- User profiles, blocking, and admin role management
+- Product CRUD operations
+- Shopping cart and wishlist operations
+- Blog CRUD operations, likes, and dislikes
+- JWT authentication and admin authorization middleware
+- Password hashing with bcrypt
+- CORS, request logging, and centralized error handling
 
-## 🛠️ Tech Stack
+## Technology Stack
 
-- **Runtime**: Node.js
-- **Framework**: Express.js
-- **Database**: MongoDB with Mongoose ODM
-- **Authentication**: JWT (JSON Web Tokens)
-- **Password Hashing**: bcrypt
-- **Email Service**: Nodemailer
-- **File Upload**: Express file upload middleware
-- **Development**: Nodemon for auto-restart
-- **Code Formatting**: Prettier
+- Node.js
+- Express.js
+- MongoDB and Mongoose
+- JSON Web Tokens
+- bcrypt
+- Nodemailer
+- cookie-parser
+- dotenv
+- Morgan
+- Prettier
 
-## 📁 Project Structure
+## Project Structure
 
-```project_structure
+```text
 ecommerce_back/
 ├── config/
-│   ├── dbconnect.js          # Database connection configuration
-│   ├── jwtTocken.js          # JWT token utilities
-│   └── RefreshTocan.js       # Refresh token handling
-├── controller/
-│   ├── blogcontroler.js      # Blog-related operations
-│   ├── emailcontroler.js     # Email service operations
-│   ├── productcontroler.js   # Product CRUD operations
-│   └── usrecontrol.js        # User management operations
+│   ├── dbconnect.js
+│   ├── jwtTocken.js
+│   └── RefreshTocan.js
+├── contoller/
+│   ├── blogcontroler.js
+│   ├── emailcontroler.js
+│   ├── productcontroler.js
+│   └── usrecontrol.js
 ├── middlewares/
-│   ├── authmiddleware.js     # Authentication middleware
-│   └── errorhandler.js       # Error handling middleware
+│   ├── authmiddleware.js
+│   └── errorhandler.js
 ├── models/
-│   ├── blogmodel.js          # Blog schema model
-│   ├── productmodel.js       # Product schema model
-│   └── usermodel.js          # User schema model
+│   ├── blogmodel.js
+│   ├── productmodel.js
+│   └── usermodel.js
 ├── routes/
-│   ├── authroute.js          # Authentication routes
-│   ├── blogroute.js          # Blog management routes
-│   └── projuctroute.js       # Product management routes
+│   ├── authroute.js
+│   ├── blogroute.js
+│   └── projuctroute.js
 ├── utils/
-│   └── validatemongodgid.js  # MongoDB ObjectId validation
-├── index.js                  # Application entry point
-└── package.json             # Project dependencies
+│   └── validatemongodgid.js
+├── index.js
+├── package.json
+└── README.md
 ```
 
-## 🚦 Getting Started
+## Prerequisites
 
-### Prerequisites
+- Node.js 20 or newer
+- npm
+- MongoDB Community Server or a MongoDB Atlas connection string
 
-- Node.js (v14 or higher)
-- MongoDB (local or cloud instance)
-- npm or yarn package manager
+## Installation
 
-### Installation
-
-1. **Clone the repository**
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/Ramesh-Bojanapu-1011/ecommerce_back.git
    cd ecommerce_back
    ```
 
-2. **Install dependencies**
+2. Install dependencies:
 
    ```bash
    npm install
    ```
 
-3. **Environment Configuration**
-   Create a `.env` file in the root directory and add the following variables:
+3. Create a `.env` file in the project root:
 
    ```env
    PORT=4000
-   MONGO_URI=mongodb://localhost:27017/ecommerce
-   jwt_sckrit=your_jwt_secret_key
+   MONGO_URI=mongodb://127.0.0.1:27017/ecommerce
+   jwt_sckrit=replace-with-a-long-random-secret
    FRONTEND_URL=http://localhost:3000
    ```
 
-   Generate a secure JWT secret with Node.js:
+4. Generate a JWT secret:
 
    ```bash
    node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
    ```
 
-   Copy the generated value after `jwt_sckrit=` in `.env`. Keep this value private and do not commit `.env` to the repository.
+   Copy the generated value to `jwt_sckrit`. Never commit `.env` or credentials to source control.
 
-4. **Start the application**
+5. Start the development server:
 
    ```bash
    npm start
    ```
 
-The server will start on `http://localhost:4000` (or the port specified in your .env file).
+The API listens on `http://localhost:4000` unless `PORT` is set.
 
-## 📚 API Endpoints
+## Root Endpoint
 
-### Authentication Routes (`/api/user`)
-
-- `POST /register` - User registration
-- `POST /login` - User login
-- `GET /logout` - User logout
-- `POST /forgot-password` - Password reset request
-- `POST /reset-password-token/:token` - Reset password with token
-
-### User Management (`/api/user`)
-
-- `GET /all_users` - Get all users
-- `GET /get-user-details/:id` - Get single user details
-- `PUT /update-user/:id` - Update user profile
-- `DELETE /delete/:id` - Delete user account
-- `POST /update-password` - Update user password (authenticated)
-- `POST /user-type/:id` - Get user type/role (authenticated admin)
-- `POST /block-user/:id` - Block user account (authenticated admin)
-- `POST /unblock-user/:id` - Unblock user account (authenticated admin)
-- `GET /refresh` - Refresh authentication token
-
-### Product Routes (`/api/product`)
-
-- `GET /all` - Get all products
-- `GET /getproduct/:id` - Get product by ID
-- `POST /create_product` - Create new product (Admin only)
-- `PUT /update/:id` - Update product (Admin only)
-- `DELETE /delete/:id` - Delete product (Admin only)
-- `POST /add_product_to_cart` - Add product to shopping cart
-- `POST /remove_product_from_cart` - Remove product from shopping cart
-- `POST /add_product_to_wishlist` - Add product to wishlist
-- `POST /remove_product_to_wishlist` - Remove product from wishlist
-
-### Blog Routes (`/api/blog`)
-
-- `GET /all` - Get all blog posts
-- `GET /getBlogById/:id` - Get blog post by ID
-- `POST /create` - Create new blog post (Admin only)
-- `PUT /update/:id` - Update blog post (Admin only)
-- `DELETE /deleteblog/:id` - Delete blog post (Admin only)
-- `PUT /likeblog/:blog_id` - Like a blog post
-- `PUT /dislikeblog/:blog_id` - Dislike a blog post
-
-## 🔒 Authentication
-
-This API uses JWT (JSON Web Tokens) for authentication. Include the token in the Authorization header:
-
-```env
-Authorization: Bearer <your_jwt_token>
+```http
+GET /
 ```
 
-## 🛡️ Middleware
+Returns the status and links to the main user, product, and blog collections.
 
-- **Authentication Middleware** - Protects routes requiring user authentication
-- **Admin Middleware** - Restricts access to admin-only operations
-- **Error Handler** - Global error handling and response formatting
-- **CORS** - Cross-origin resource sharing configuration
+## API Endpoints
 
-## 📝 Models
+### Users
 
-### User Model
+Base path: `/api/user`
 
-- Personal information (name, email, mobile)
-- Authentication data (password, tokens)
-- Role-based access (user/admin)
-- Shopping cart and wishlist
-- Address management
+| Method   | Endpoint                       | Access              | Description                                 |
+| -------- | ------------------------------ | ------------------- | ------------------------------------------- |
+| `POST`   | `/register`                    | Public              | Register a user                             |
+| `POST`   | `/login`                       | Public              | Login and receive a JWT                     |
+| `GET`    | `/logout`                      | Public              | Clear the refresh-token cookie              |
+| `GET`    | `/refresh`                     | Public              | Use the refresh-token cookie to issue a JWT |
+| `POST`   | `/forgot-password`             | Public              | Send a password-reset token                 |
+| `POST`   | `/reset-password-token/:token` | Public              | Reset a password                            |
+| `GET`    | `/all_users`                   | Public              | Get all users                               |
+| `GET`    | `/get-user-details/:id`        | Public              | Get one user                                |
+| `PUT`    | `/update-user/:id`             | -                   | Update a user                               |
+| `DELETE` | `/delete/:id`                  | Public              | Delete a user                               |
+| `POST`   | `/update-password`             | Authenticated       | Change the current user's password          |
+| `POST`   | `/user-type/:id`               | Authenticated admin | Get user details through an admin route     |
+| `POST`   | `/block-user/:id`              | Authenticated admin | Block a user                                |
+| `POST`   | `/unblock-user/:id`            | Authenticated admin | Unblock a user                              |
 
-### Product Model
+### Products
 
-- Product details (title, description, price)
-- Categories and tags
-- Stock management
-- Ratings and reviews
-- Image management
+Base path: `/api/product`
 
-### Blog Model
+| Method   | Endpoint                      | Access              | Description                        |
+| -------- | ----------------------------- | ------------------- | ---------------------------------- |
+| `GET`    | `/all`                        | Public              | Get all products                   |
+| `GET`    | `/getproduct/:id`             | Public              | Get a product                      |
+| `POST`   | `/create_product`             | Authenticated admin | Create a product                   |
+| `PUT`    | `/update/:id`                 | Authenticated admin | Update a product                   |
+| `DELETE` | `/delete/:id`                 | Authenticated admin | Delete a product                   |
+| `POST`   | `/add_product_to_cart`        | Authenticated       | Add a product to the cart          |
+| `POST`   | `/remove_product_from_cart`   | Authenticated       | Remove a product from the cart     |
+| `POST`   | `/add_product_to_wishlist`    | Authenticated       | Add a product to the wishlist      |
+| `POST`   | `/remove_product_to_wishlist` | Authenticated       | Remove a product from the wishlist |
 
-- Blog content (title, description, content)
-- Author information
-- Publication status
-- SEO-friendly URLs
+### Blogs
 
-## 🚀 Development
+Base path: `/api/blog`
 
-### Available Scripts
+| Method   | Endpoint                | Access              | Description    |
+| -------- | ----------------------- | ------------------- | -------------- |
+| `GET`    | `/all`                  | Public              | Get all blogs  |
+| `GET`    | `/getBlogById/:id`      | Public              | Get a blog     |
+| `POST`   | `/create`               | Authenticated admin | Create a blog  |
+| `PUT`    | `/update/:id`           | Authenticated admin | Update a blog  |
+| `DELETE` | `/deleteblog/:id`       | Authenticated admin | Delete a blog  |
+| `PUT`    | `/likeblog/:blog_id`    | Authenticated       | Like a blog    |
+| `PUT`    | `/dislikeblog/:blog_id` | Authenticated       | Dislike a blog |
 
-- `npm start` - Start the application with Nodemon
-- `npm run format` - Format and check project files with Prettier
-- `npm test` - Not implemented yet
+## Authentication
 
-### Code Formatting
+Protected routes expect a bearer access token:
 
-The project uses Prettier for code formatting. Run `npm run format` before committing changes.
+```http
+Authorization: Bearer <access_token>
+```
 
-## 🤝 Contributing
+The login response includes `data.tocken`, the application's access token field. The refresh token is stored in an HTTP-only cookie after login.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Example login request:
 
-## 📄 License
+```bash
+curl -X POST http://localhost:4000/api/user/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","password":"password"}'
+```
 
-This project is licensed under the ISC License.
+## Data Models
 
-## 📞 Support
+### User
 
-For support or questions, please open an issue on GitHub: [Issues](https://github.com/Ramesh-Bojanapu-1011/ecommerce_back/issues)
+- `Fist_name`, `Last_name`, `email`, and `mobile`
+- Hashed `password`
+- `role`, defaulting to `user`
+- `isBlocked`, defaulting to `false`
+- Cart, address references, and wishlist
+- Refresh token and password-reset fields
 
-## 🔗 Links
+### Product
 
-- **Repository**: [https://github.com/Ramesh-Bojanapu-1011/ecommerce_back](https://github.com/Ramesh-Bojanapu-1011/ecommerce_back)
-- **Issues**: [https://github.com/Ramesh-Bojanapu-1011/ecommerce_back/issues](https://github.com/Ramesh-Bojanapu-1011/ecommerce_back/issues)
+- `title`, `slug`, `description`, `price`
+- `category`, `brand`, `quantity`, `sold`
+- `image`, `color`, and `ratings`
 
----
+### Blog
 
-Built with ❤️ using Node.js and Express.js
+- `tilte`, `decription`, `catagary`, and `author`
+- View count
+- Likes and dislikes
+- `image`
+
+> The blog and user field names preserve the model names currently used by the application. The API may be renamed in a future refactor.
+
+## Environment Variables
+
+| Variable       | Required            | Description                                            |
+| -------------- | ------------------- | ------------------------------------------------------ |
+| `MONGO_URI`    | Yes                 | MongoDB connection string                              |
+| `jwt_sckrit`   | Yes                 | Secret used to sign and verify access and refresh JWTs |
+| `PORT`         | No                  | Server port; defaults to `4000`                        |
+| `FRONTEND_URL` | Password reset only | Base URL used to build reset links                     |
+
+## Available Scripts
+
+```bash
+npm start   # Start the server with nodemon
+npm test    # No automated test suite is currently configured
+npm run format
+```
+
+`npm run format` writes Prettier formatting and then verifies the files.
+
+## Development Notes
+
+- The server enables CORS for all origins. Restrict this in production.
+- The password reset email implementation uses Nodemailer and currently includes service-specific credentials. Move those credentials to environment variables before deployment.
+- No automated test suite is currently implemented.
+- `.env` and `node_modules` should remain excluded from source control.
+
+## Contributing
+
+1. Create a feature branch:
+
+   ```bash
+   git checkout -b feature/my-feature
+   ```
+
+2. Make and format your changes:
+
+   ```bash
+   npm run format
+   ```
+
+3. Commit and push the branch:
+
+   ```bash
+   git add .
+   git commit -m "Add my feature"
+   git push origin feature/my-feature
+   ```
+
+4. Open a pull request.
+
+## License
+
+ISC
+
+## Links
+
+- [Repository](https://github.com/Ramesh-Bojanapu-1011/ecommerce_back)
+- [Issues](https://github.com/Ramesh-Bojanapu-1011/ecommerce_back/issues)
